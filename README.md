@@ -25,7 +25,7 @@ Make sure you have [Node.js](https://nodejs.org/) installed on your machine.
 
 1. **Clone this repository:**
    ```bash
-   git clone <YOUR_FRONTEND_REPO_URL>
+   git clone https://github.com/Gabriellocp/Survey-app.git
    cd <YOUR_PROJECT_FOLDER>
    ```
 
@@ -41,4 +41,4 @@ Make sure you have [Node.js](https://nodejs.org/) installed on your machine.
    Open the URL shown in your terminal (usually `http://localhost:5173`).
 
 4. **Set up the Backend:**
-   This application requires the backend service to work properly. Install the backend repository from [LINK](<YOUR_BACKEND_REPO_URL>) and follow the setup instructions provided there.
+   This application requires the backend service to work properly. Install the backend repository from [LINK](https://github.com/Gabriellocp/Survey-app-backend) and follow the setup instructions provided there.
