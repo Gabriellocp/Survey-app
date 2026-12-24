@@ -1,32 +1,44 @@
-# React + TypeScript + Vite
+# Survey App (Frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Create your own customized surveys and share them with collaborators to gather responses!
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Technologies and libraries used in this project:
 
-## React Compiler
+- **Vite** - Next-generation frontend tooling for fast development and builds.
+- **React Router** - Declarative routing for React applications.
+- **Zod** - TypeScript-first schema declaration and validation.
+- **shadcn/ui** - Accessible and customizable UI components.
+- **ESLint** - Code linting and style consistency.
+- **TanStack Query** *(Planned / Next step)* - Powerful asynchronous state management and data fetching.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Getting Started
 
-## Expanding the Oxlint configuration
+Follow these steps to run the project locally:
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+### Prerequisites
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+Make sure you have [Node.js](https://nodejs.org/) installed on your machine.
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### Installation & Running
+
+1. **Clone this repository:**
+   ```bash
+   git clone <YOUR_FRONTEND_REPO_URL>
+   cd <YOUR_PROJECT_FOLDER>
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+   Open the URL shown in your terminal (usually `http://localhost:5173`).
+
+4. **Set up the Backend:**
+   This application requires the backend service to work properly. Install the backend repository from [LINK](<YOUR_BACKEND_REPO_URL>) and follow the setup instructions provided there.
