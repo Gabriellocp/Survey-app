@@ -11,6 +11,7 @@ Technologies and libraries used in this project:
 - **Zod** - TypeScript-first schema declaration and validation.
 - **shadcn/ui** - Accessible and customizable UI components.
 - **ESLint** - Code linting and style consistency.
+- **Tailwind** - Utility-first CSS framework.
 - **TanStack Query** *(Planned / Next step)* - Powerful asynchronous state management and data fetching.
 
 ## Getting Started
