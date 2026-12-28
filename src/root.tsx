@@ -1,9 +1,9 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, type LinksFunction } from "react-router";
 import { Toaster } from "./components/ui/Toast";
 import "./index.css"; // Your global styles / Tailwind CSS
 import { AuthProvider } from "./providers/AuthProvider";
 import { PreferencesProvider } from "./providers/PreferencesProvider";
-
 
 export const links: LinksFunction = () => [
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
@@ -27,13 +27,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
+const ClientProvider = new QueryClient();
+
 export default function App() {
   return (
     <PreferencesProvider>
-      <AuthProvider>
-        <Outlet />
-        <Toaster />
-      </AuthProvider>
+      <QueryClientProvider client={ClientProvider}>
+        <AuthProvider>
+          <Outlet />
+          <Toaster />
+        </AuthProvider>
+      </QueryClientProvider>
     </PreferencesProvider>
   );
 }

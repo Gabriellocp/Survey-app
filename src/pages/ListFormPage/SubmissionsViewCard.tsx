@@ -1,7 +1,7 @@
+import { Loader } from "@/components/app/Loader";
 import { Button } from "@/components/ui/Button";
 import { Progress } from "@/components/ui/Progress";
 import type { IFormSubmissionWithUser } from "@/types/submission";
-import { Loader2 } from "lucide-react";
 
 interface IProps {
   submissions: IFormSubmissionWithUser[],
@@ -12,7 +12,9 @@ interface IProps {
 
 export default function SubmissionsViewCard({ submissions, loading = false }: IProps) {
   if (loading) {
-    return <Loader2 className="animate-spin" />
+    return <div className="absolute left-1/2 -translate-1/2 top-1/2">
+      <Loader />
+    </div>
   }
   return submissions.map((submission, index) => {
     const countResponses = submission.fields.reduce((acc, curr) => {

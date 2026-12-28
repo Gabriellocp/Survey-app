@@ -1,14 +1,23 @@
+import { Loader } from "@/components/app/Loader";
 import { Button } from "@/components/ui/Button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/Collapsible";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/Empty";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/Item";
+import { cn } from "cn";
 import { Copy, Ghost } from "lucide-react";
 import { href, Link } from "react-router";
 import SubmissionsViewCard from "./SubmissionsViewCard";
 import { useListFormPage } from "./useListFormPage";
 
 export default function ListFormPage() {
-  const { forms, handleCopyCode, lastCopiedCode, handleViewSubmissions, loadingId } = useListFormPage();
+  const { forms, handleCopyCode, lastCopiedCode, handleViewSubmissions, loadingId, isGetAllLoading } =
+    useListFormPage();
+
+  if (isGetAllLoading) {
+    return <div className="m-auto">
+      <Loader />
+    </div>
+  }
   if (!forms.length) {
     return (
       <Empty>
@@ -45,7 +54,12 @@ export default function ListFormPage() {
                 </Button>
               </ItemMedia>
               <ItemContent>
-                <ItemTitle>{form.code}</ItemTitle>
+                <ItemTitle className="relative overflow-hidden">
+                  <span className="z-10 rounded-3xl p-1">{form.code}</span>
+                  <span className={cn("transition-[clip-path] absolute inset-0 flex flex-1 bg-orange-500 [clip-path:inset(0%_100%_0%_0%)] ",
+                    form.code === lastCopiedCode && "[clip-path:inset(0%_0%_0%_0%)] duration-300"
+                  )}></span>
+                </ItemTitle>
                 <ItemDescription className="line-clamp-1 ">
                   {form.fields.map((field, idx) => `${++idx}. ${field.title}`).join(' - ')}
                 </ItemDescription>
@@ -66,8 +80,8 @@ export default function ListFormPage() {
               </ItemActions>
             </Item>
             <CollapsibleContent keepMounted >
-              <div className="grid 
-            md:grid-cols-3 sm:grid-cols-2 my-2 space-x-1 space-y-1">
+              <div className="relative grid 
+            md:grid-cols-3 sm:grid-cols-2 my-2 space-x-1 space-y-1 min-h-10">
                 <SubmissionsViewCard submissions={form.submissions} loading={loadingId === form.id} />
               </div>
               {form.hasMore && <Button className={'flex m-auto'} size={"sm"} onClick={() => handleViewSubmissions(form.id)}>See more</Button>}
