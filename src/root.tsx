@@ -27,7 +27,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
-const ClientProvider = new QueryClient();
+const ClientProvider = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: Infinity,
+      refetchOnWindowFocus: false
+    }
+  }
+});
 
 export default function App() {
   return (

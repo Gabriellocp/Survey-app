@@ -84,7 +84,7 @@ export default function ListFormPage() {
             md:grid-cols-3 sm:grid-cols-2 my-2 space-x-1 space-y-1 min-h-10">
                 <SubmissionsViewCard submissions={form.submissions} loading={loadingId === form.id} />
               </div>
-              {form.hasMore && <Button className={'flex m-auto'} size={"sm"} onClick={() => handleViewSubmissions(form.id)}>See more</Button>}
+              {form.hasMore && <Button disabled={loadingId === form.id} className={'flex m-auto'} size={"sm"} onClick={() => handleViewSubmissions(form.id)}>See more</Button>}
             </CollapsibleContent>
           </Collapsible>
         )

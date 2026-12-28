@@ -1,5 +1,6 @@
 import { AnimatedBackground } from "@/components/app/AnimatedBackground";
 import { CodeForm } from "@/components/app/formBuilder/CodeForm";
+import { TransparentBorderWrapper } from "@/components/TransparentBorderWrapper";
 import { Button } from "@/components/ui/Button";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/Item";
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@/components/ui/Popover";
@@ -14,7 +15,8 @@ export default function AuthHomePage() {
       <div className="flex flex-col gap-8 mt-40 flex-1 items-center">
 
         <span className="text-2xl font-medium tracking-tight ">What do you want to do today?</span>
-        <div className="flex gap-2 flex-col">
+        <TransparentBorderWrapper className="gap-8 flex flex-col">
+
           <Item variant={'outline'}>
             <ItemMedia><Form className="size-6" /></ItemMedia>
             <ItemContent>
@@ -37,15 +39,16 @@ export default function AuthHomePage() {
             </ItemContent>
             <ItemActions>
               <Popover>
-                <PopoverTrigger>
-                  <Button variant={'link'}>
+                <PopoverTrigger render={(props) => {
+                  return <Button variant={'link'} {...props}>
                     <SquareArrowOutUpRight className="size-6" />
                   </Button>
-                  <PopoverContent>
-                    <PopoverTitle>Put the form code below</PopoverTitle>
-                    <CodeForm />
-                  </PopoverContent>
+                }}>
                 </PopoverTrigger>
+                <PopoverContent>
+                  <PopoverTitle>Put the form code below</PopoverTitle>
+                  <CodeForm />
+                </PopoverContent>
               </Popover>
             </ItemActions>
           </Item>
@@ -63,8 +66,9 @@ export default function AuthHomePage() {
               </Link>
             </ItemActions>
           </Item>
-        </div>
+        </TransparentBorderWrapper>
+
       </div>
-    </div >
+    </div>
   )
 }

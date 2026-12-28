@@ -81,7 +81,7 @@ export default function UnauthenticatedHomePage() {
           }
           <Collapsible >
             <Card>
-              <CollapsibleTrigger render={(props) => {
+              <CollapsibleTrigger nativeButton={false} render={(props) => {
                 return (<CardHeader {...props}>
                   <CardTitle>Enter a code</CardTitle>
                   <CardDescription>Need to answer a public form? Just enter its code</CardDescription>

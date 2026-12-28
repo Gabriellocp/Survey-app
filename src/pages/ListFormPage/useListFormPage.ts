@@ -2,7 +2,7 @@ import { makeFormService } from "@/api/factories/makeFormService";
 import { toast } from "@/components/ui/Toast";
 import type { IFormEntity } from "@/types/form";
 import type { IFormSubmissionWithUser } from "@/types/submission";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 
 
@@ -13,7 +13,7 @@ interface IFormViewCard extends IFormEntity {
 }
 
 export function useListFormPage() {
-  const [loadingId, setLoadingId] = useState('');
+  // const [loadingId, setLoadingId] = useState('');
   const [forms, setForms] = useState<IFormViewCard[]>([]);
   // useEffect(() => {
   //   const execute = async () => {
@@ -41,12 +41,12 @@ export function useListFormPage() {
       }
     });
   }
-  const handleViewSubmissions = async (id: string) => {
+  const _handleViewSubmissions = async (id: string) => {
     if (!id) return;
     const form = forms.find(f => f.id === id);
     if (!form) return;
     const lastItemCreatedAt = (form.submissions ?? []).at(-1)?.createdAt;
-    setLoadingId(id);
+    // setLoadingId(id);
     try {
 
       const sub = await makeFormService().getSubmissions({
@@ -66,9 +66,13 @@ export function useListFormPage() {
         return items;
       });
     } finally {
-      setLoadingId('');
+      // setLoadingId('');
     }
   }
+  const viewSubMutation = useMutation({
+    mutationFn: _handleViewSubmissions
+  });
+  const loadingId = viewSubMutation.isPending ? viewSubMutation.variables : null;
   const { isLoading: isGetAllLoading } = useQuery({
     queryKey: ['forms', 'get', 'all'],
     queryFn: async () => {
@@ -81,7 +85,7 @@ export function useListFormPage() {
     forms,
     lastCopiedCode,
     handleCopyCode,
-    handleViewSubmissions,
+    handleViewSubmissions: viewSubMutation.mutateAsync,
     loadingId,
     isGetAllLoading
   }
